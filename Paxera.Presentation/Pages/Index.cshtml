@@ -1,0 +1,79 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Plan Usage Tracker";
+}
+
+<div class="container mt-4">
+    <h1 class="text-center mb-4">Plan Usage Tracker System</h1>
+    
+    <!-- Customer Plans Section -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3>Customer Plans</h3>
+                    <button class="btn btn-primary btn-sm" onclick="loadCustomers()">Refresh</button>
+                </div>
+                <div class="card-body">
+                    <div id="customersTable">
+                        <div class="text-center">
+                            <div class="spinner-border" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Usage Report Section -->
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Report Usage</h3>
+                </div>
+                <div class="card-body">
+                    <form id="usageForm">
+                        <div class="mb-3">
+                            <label for="customerId" class="form-label">Customer ID</label>
+                            <select class="form-select" id="customerId" required>
+                                <option value="">Select a customer...</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="usageCount" class="form-label">Usage Count</label>
+                            <input type="number" class="form-control" id="usageCount" min="1" required>
+                        </div>
+                        <button type="submit" class="btn btn-success">Report Usage</button>
+                    </form>
+                    <div id="usageResult" class="mt-3"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Plan Status Check</h3>
+                </div>
+                <div class="card-body">
+                    <form id="statusForm">
+                        <div class="mb-3">
+                            <label for="statusCustomerId" class="form-label">Customer ID</label>
+                            <select class="form-select" id="statusCustomerId" required>
+                                <option value="">Select a customer...</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-info">Check Status</button>
+                    </form>
+                    <div id="statusResult" class="mt-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/js/app.js"></script>
